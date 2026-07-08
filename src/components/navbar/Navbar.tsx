@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ToastAlerta } from '../../utils/ToastAlerta';
 
 function Navbar() {
   return (
@@ -7,7 +8,10 @@ function Navbar() {
         <Link to='/home' className='font-bold text-2xl'>Farmácia</Link>
         <div className='flex gap-4'>
           <Link to='/home' className='hover:underline'>Home</Link>
-          <Link to='/categorias' className='hover:underline'>Categorias</Link>
+          <Link to='/categorias' onClick={() => ToastAlerta('Carregando categorias...', 'info')}>
+            Categorias
+          </Link>
+          <Link to='/cadastrarcategoria' className='hover:underline'>Cadastrar Categoria</Link>
         </div>
       </div>
     </div>
